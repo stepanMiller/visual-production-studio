@@ -1,0 +1,26 @@
+name: Assemble approved B12 web media
+on:
+  push:
+    branches:
+      - miller/b12-media-stage-20261202
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify approved video bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .miller-media-stage/part-{00,01,02,03,04,05,06,07,08,09} > assets/healthcare-memory-b12.mp4
+          echo "d3c4bff615c2237d56884a3179c6718c9585c5fa05d38c1c9266b47bc3d210e9  assets/healthcare-memory-b12.mp4" | sha256sum -c -
+          test "$(git hash-object assets/healthcare-memory-b12.mp4)" = "940b6405fc8debb91513f66eb33cf1b052cfda4b"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/healthcare-memory-b12.mp4
+          git rm -r .miller-media-stage
+          git commit -m "Assemble verified B12 web video"
+          git push origin HEAD:refs/heads/miller/b12-media-stage-20261202
