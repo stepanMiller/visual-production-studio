@@ -131,6 +131,14 @@ const films={
     "desc": "Начинаем с повседневной ситуации, затем показываем мозг, кровоток и нервные волокна с помощью трёхмерной графики.",
     "silent": false
   },
+  "axis07": {
+    "title": "AXIS 07",
+    "file": "assets/axis-07-web.mp4",
+    "cover": "assets/axis-07-poster.webp",
+    "tm": "00:20",
+    "desc": "Промышленный CGI-концепт: показываем конструкцию турбокомпрессора через разборку, макропланы деталей и сборку. Пример визуализации сложного технического продукта.",
+    "silent": false
+  },
   "heart": {
     "title": "Сердце до симптомов",
     "file": "assets/healthcare-heart-music.mp4",
@@ -272,3 +280,4 @@ function currentSection(){
 }
 addEventListener('scroll',currentSection,{passive:true});
 currentSection();
+
